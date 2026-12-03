@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Drift: Circuit Zero</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="race-canvas" width="1280" height="720"></canvas>
+
+    <!-- Edge-docked HUD (stays off the road) -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="pill pos-pill">
+          <span class="label">POS</span>
+          <span id="hud-pos" class="val">1<small>/5</small></span>
+        </div>
+        <div class="pill lap-pill">
+          <span class="label">LAP</span>
+          <span id="hud-lap" class="val">1<small>/3</small></span>
+        </div>
+        <div class="pill time-pill">
+          <span class="label">TIME</span>
+          <span id="hud-time" class="val mono">00:00.00</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="track-badge" id="hud-track-name">KYOTO HAIRPIN</div>
+        <canvas id="minimap" width="170" height="120"></canvas>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="controls-mini">WASD / Arrows: Drive · SPACE: Drift · SHIFT: Boost · R: Reset · M: Mute</div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="speed-cluster">
+          <div class="boost-wrap">
+            <span class="label">NITRO</span>
+            <div class="boost-bar"><div id="hud-boost-fill"></div></div>
+          </div>
+          <div class="speed-readout">
+            <span id="hud-speed">0</span>
+            <span class="unit">KM/H</span>
+          </div>
+          <div class="gear-row">
+            <span id="hud-gear" class="gear-box">N</span>
+            <span id="hud-drift-badge" class="drift-tag">DRIFT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown Gantry Overlay -->
+    <div id="countdown" class="hidden">
+      <div class="lights-bar">
+        <span class="lamp" id="lamp-1"></span>
+        <span class="lamp" id="lamp-2"></span>
+        <span class="lamp" id="lamp-3"></span>
+      </div>
+      <div id="countdown-text">READY</div>
+    </div>
+
+    <!-- Garage / Start Menu -->
+    <div id="menu-overlay">
+      <div class="menu-panel">
+        <div class="brand">
+          <div class="brand-sub">CIRCUIT ZERO · GRAND PRIX</div>
+          <h1>APEX DRIFT</h1>
+          <p class="tagline">Brake early for the apex, hold drift to charge nitro, and outdrive four aggressive rivals over 3 laps.</p>
+        </div>
+
+        <div class="picker-grid">
+          <div class="picker-col">
+            <h2>1. SELECT CIRCUIT</h2>
+            <div id="track-list" class="card-list"></div>
+          </div>
+          <div class="picker-col">
+            <h2>2. SELECT MACHINE</h2>
+            <div id="car-list" class="card-list"></div>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <div class="key-hints">
+            <span><b>W / ↑</b> Throttle</span>
+            <span><b>S / ↓</b> Brake</span>
+            <span><b>A D / ← →</b> Steer</span>
+            <span><b>SPACE</b> Drift</span>
+            <span><b>SHIFT</b> Nitro</span>
+          </div>
+          <button id="btn-start" class="primary-btn">START RACE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finish Podium Overlay -->
+    <div id="finish-overlay" class="hidden">
+      <div class="finish-panel">
+        <div class="finish-banner">CHECKERED FLAG</div>
+        <h2 id="finish-title">1ST PLACE VICTORY</h2>
+        <div id="finish-meta" class="finish-meta"></div>
+        <table class="results-table">
+          <thead>
+            <tr><th>POS</th><th>DRIVER</th><th>MACHINE</th><th>TIME</th><th>BEST LAP</th></tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+        <div class="finish-actions">
+          <button id="btn-retry" class="primary-btn">RACE AGAIN</button>
+          <button id="btn-next-track" class="secondary-btn">NEXT CIRCUIT</button>
+          <button id="btn-garage" class="secondary-btn">GARAGE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
